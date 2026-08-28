@@ -1,0 +1,265 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ExpenseTracker professional admin dashboard">
+    <title>Tables | ExpenseTracker</title>
+
+```
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'vendors/bootstrap-icons/bootstrap-icons.css' %}">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+```
+
+</head>
+
+<body>
+
+<div class="admin-shell">
+
+```
+<!-- Sidebar backdrop -->
+<div class="sidebar-backdrop" data-sidebar-close></div>
+
+<!-- Sidebar -->
+<aside class="admin-sidebar" id="adminSidebar" aria-label="Main navigation">
+
+    <div class="sidebar-header">
+        <a class="brand-mark" href="{% url 'dashboard' %}" aria-label="ExpenseTracker dashboard">
+
+            <span class="brand-icon">
+                <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+            </span>
+
+            <span class="brand-copy">
+                <span class="brand-title">ExpenseTracker</span>
+                <span class="brand-subtitle"></span>
+            </span>
+
+        </a>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <!-- Dashboard -->
+        <a class="nav-link" href="{% url 'dashboard' %}">
+            <span class="nav-icon">
+                <i class="bi bi-speedometer2" aria-hidden="true"></i>
+            </span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <!-- Categories -->
+        <a class="nav-link" href="{% url 'list_category' %}">
+            <span class="nav-icon">
+                <i class="bi bi-tags" aria-hidden="true"></i>
+            </span>
+            <span class="nav-text">Categories</span>
+        </a>
+
+        <!-- Expenses -->
+        <a class="nav-link" href="{% url 'list_expense' %}">
+            <span class="nav-icon">
+                <i class="bi bi-receipt" aria-hidden="true"></i>
+            </span>
+            <span class="nav-text">Expenses</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- Main Content -->
+<div class="admin-main">
+
+    <!-- Navbar -->
+    <nav class="navbar admin-navbar navbar-expand bg-white">
+
+        <div class="container-fluid px-3 px-lg-4">
+
+            <!-- Sidebar Toggle -->
+            <button
+                class="sidebar-toggle"
+                type="button"
+                data-sidebar-toggle
+                aria-controls="adminSidebar"
+                aria-expanded="true"
+                aria-label="Toggle sidebar"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+
+            <!-- Search -->
+            <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+                <input
+                    class="form-control search-input"
+                    type="search"
+                    placeholder="Search users, orders, reports"
+                    aria-label="Search"
+                >
+            </form>
+
+
+            <!-- Navbar Actions -->
+            <div class="navbar-actions ms-auto">
+
+                <!-- Theme Toggle -->
+                <button
+                    class="icon-button theme-toggle"
+                    type="button"
+                    data-theme-toggle
+                    aria-label="Switch color theme"
+                    title="Switch color theme"
+                >
+                    <i
+                        class="bi bi-moon-stars"
+                        data-theme-icon
+                        aria-hidden="true"
+                    ></i>
+                </button>
+
+
+                <!-- Notifications -->
+                <div class="dropdown">
+
+                    <button
+                        class="icon-button"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        aria-label="Notifications"
+                    >
+                        <span class="notification-dot"></span>
+                        <i class="bi bi-bell" aria-hidden="true"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <span class="dropdown-item-text">
+                                No new notifications
+                            </span>
+                        </li>
+                    </ul>
+
+                </div>
+
+
+                <!-- Profile -->
+                <div class="dropdown">
+
+                    <button
+                        class="profile-button dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                    >
+                        <img
+                            class="avatar-img avatar-sm"
+                            src="{% static 'images/avatar/avatar.jpg' %}"
+                            alt="Admin Hasan"
+                        >
+
+                        <span class="profile-name d-none d-sm-inline">
+                            Admin Hasan
+                        </span>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="#">
+                                Profile
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="#">
+                                Account settings
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="#">
+                                Sign out
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Page Content -->
+    {% block content %}
+    {% endblock content %}
+
+
+    <!-- Footer -->
+    <footer class="admin-footer">
+
+        <div class="container-fluid px-3 px-lg-4">
+
+            <span>
+                Copyright 2026 ExpenseTracker.
+                <br>
+                Developed by
+                <a
+                    target="_blank"
+                    class="fw-bold text-success"
+                    href="https://github.com/HasanMahmudDev"
+                >
+                    Md. Hasan Mahmud
+                </a>
+                • Distributed by
+                <a
+                    target="_blank"
+                    class="fw-bold text-success"
+                    href="https://themewagon.com"
+                >
+                    ThemeWagon
+                </a>
+            </span>
+
+            <span>
+                Professional dashboard template.
+            </span>
+
+            <span>
+                Responsive table examples.
+            </span>
+
+        </div>
+
+    </footer>
+
+</div>
+```
+
+</div>
+
+<!-- JavaScript -->
+
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>
